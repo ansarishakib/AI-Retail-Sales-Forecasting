@@ -1,0 +1,649 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Retail Sales Forecast Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg shadow-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold text-white" href="#">
+
+            <i class="bi bi-bar-chart-fill"></i>
+
+            Retail Sales Analytics Dashboard
+
+        </a>
+
+        <span class="text-white">
+
+            Machine Learning • Random Forest
+
+        </span>
+
+    </div>
+
+</nav>
+
+<div class="container-fluid mt-4 mb-4">
+
+    <div class="text-center">
+
+        <h1 class="display-5 fw-bold text-primary">
+            🤖 AI-Driven Retail Sales Forecasting & Analytics System
+        </h1>
+
+        <p class="text-muted fs-5">
+            Intelligent Demand Forecasting using Machine Learning & Business Analytics
+        </p>
+
+    </div>
+
+</div>
+
+<div class="container-fluid px-5 mt-4">
+
+    <div class="row">
+
+        <!-- KPI CARD 1 -->
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="card shadow kpi-card bg-blue">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-database-fill kpi-icon"></i>
+
+                    <h2 class="kpi-number">{{ "{:,}".format(kpi.total_records) }}</h2>
+
+                    <p class="kpi-title">Total Records</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- KPI CARD 2 -->
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="card shadow kpi-card bg-green">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-shop-fill kpi-icon"></i>
+
+                    <h2 class="kpi-number">{{ kpi.total_stores }}</h2>
+
+                    <p class="kpi-title">Stores</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- KPI CARD 3 -->
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="card shadow kpi-card bg-orange">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-box-seam-fill kpi-icon"></i>
+
+                    <h2 class="kpi-number">{{ kpi.total_products }}</h2>
+
+                    <p class="kpi-title">Products</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- KPI CARD 4 -->
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="card shadow kpi-card bg-red">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-cpu-fill kpi-icon"></i>
+
+                    <h4 class="fw-bold mt-2">{{ kpi.best_model }}</h4>
+
+                    <p class="kpi-title">Best Model</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-2">
+
+        <div class="col-lg-12">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-dark text-white">
+
+                    <i class="bi bi-graph-up-arrow"></i>
+
+                    Model Performance
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row text-center">
+
+                        <div class="col-md-3">
+
+                            <h6>Model</h6>
+
+                            <h4 class="text-primary">{{ performance.model }}</h4>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <h6>R² Score</h6>
+
+                            <h4 class="text-success">{{ performance.r2 }}</h4>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <h6>MAE</h6>
+
+                            <h4 class="text-warning">{{ performance.mae }}</h4>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <h6>RMSE</h6>
+
+                            <h4 class="text-danger">{{ performance.rmse }}</h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-3">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+
+                    Sales Trend
+
+                </div>
+
+                <div class="card-body p-3">
+                    <canvas id="salesChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+
+                    Promotion Analysis
+
+                </div>
+
+                <div class="card-body p-3">
+
+                    <canvas id="promoChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <!-- Top Stores -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+
+                    🏪 Top 10 Stores
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="storeChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Top Products -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+
+                    📦 Top 10 Products
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="productChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-lg-12">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+
+                    📊 Sales Distribution
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="distributionChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-lg-12">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+
+                    💰 Price vs Sales Analysis
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="scatterChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row g-4 mt-3">
+
+        <div class="col-lg-12">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+
+                    Sales Prediction
+
+                </div>
+
+                <div class="card-body">
+
+                    <form action="/predict" method="POST">
+
+                    <div class="row g-3">
+
+                        <div class="col-lg-3">
+
+                            <label class="form-label">
+                                🏪 Store ID
+                            </label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                name="store_id"
+                                min="1"
+                                max="50"
+                                placeholder="1 - 50"
+                                required>
+
+                        </div>
+
+                        <div class="col-lg-3">
+
+                            <label class="form-label">
+                                📦 Item ID
+                            </label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                name="item_id"
+                                min="1"
+                                max="50"
+                                placeholder="1 - 50"
+                                required>
+
+                        </div>
+
+                        <div class="col-lg-3">
+
+                            <label class="form-label">
+                                💰 Price
+                            </label>
+
+                            <input
+                                type="number"
+                                step="0.01"
+                                class="form-control"
+                                name="price"
+                                placeholder="Enter Price"
+                                required>
+
+                        </div>
+
+                        <div class="col-lg-3">
+
+                            <label class="form-label">
+                                🎁 Promotion
+                            </label>
+
+                            <select
+                                class="form-select"
+                                name="promo">
+
+                                <option value="0">No Promotion</option>
+                                <option value="1">Promotion Active</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row g-3 mt-2">
+
+                        <div class="col-lg-6">
+
+                            <label class="form-label">
+                                📅 Select Date
+                            </label>
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                name="date"
+                                required>
+
+                        </div>
+
+                        <div class="col-lg-6 d-flex align-items-end">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary w-100">
+
+                                🔮 Predict Sales
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    {% if prediction is not none %}
+
+                    <div class="alert alert-success mt-4 text-center shadow">
+
+                        <h4>Predicted Sales</h4>
+
+                        <h1 class="fw-bold">
+
+                            {{ prediction }} Units
+
+                        </h1>
+
+                    </div>
+
+                    {% endif %}
+
+                    </form>
+                <div class="alert alert-success mt-4 text-center">
+
+                    <h4>✅ Predicted Sales</h4>
+
+                    <h2>{{ prediction }} Units</h2>
+
+                </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================= -->
+<!-- AI Business Insights -->
+<!-- ============================= -->
+
+<div class="row mt-4">
+
+    <div class="col-lg-12">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-primary text-white">
+
+                <i class="bi bi-lightbulb-fill"></i>
+                AI Business Insights
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="alert alert-success">
+
+                            <h5>🏪 Best Store</h5>
+
+                            <h4>{{ insights.best_store }}</h4>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="alert alert-warning">
+
+                            <h5>📦 Best Product</h5>
+
+                            <h4>{{ insights.best_product }}</h4>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="alert alert-info">
+
+                            <h5>📊 Average Sales</h5>
+
+                            <h4>{{ insights.average_sales }}</h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="alert alert-danger">
+
+                            <h5>📈 Promotion Impact</h5>
+
+                            <h4>{{ insights.promotion_impact }}%</h4>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="alert alert-primary">
+
+                            <h5>🤖 Best Model</h5>
+
+                            <h4>{{ insights.best_model }}</h4>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="alert alert-secondary">
+
+                            <h5>🎯 Accuracy</h5>
+
+                            <h4>{{ insights.accuracy }}</h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const monthlyLabels = {{ monthly_labels|safe }};
+const monthlyValues = {{ monthly_values|safe }};
+
+const promoLabels = {{ promo_labels|safe }};
+const promoValues = {{ promo_values|safe }};
+
+const topStoreLabels = {{ top_store_labels|safe }};
+const topStoreValues = {{ top_store_values|safe }};
+
+const topProductLabels = {{ top_product_labels|safe }};
+const topProductValues = {{ top_product_values|safe }};
+
+const salesDistLabels = {{ sales_dist_labels|safe }};
+const salesDistValues = {{ sales_dist_values|safe }};
+
+const priceData = {{ price_data|safe }};
+const salesData = {{ sales_data|safe }};
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+
+<footer class="text-center py-5 mt-5">
+
+    <hr>
+
+    <h5>
+
+        AI-Powered Retail Sales Analytics & Demand Forecasting
+
+    </h5>
+
+    <p>
+
+        Flask • Scikit-Learn • Bootstrap • Chart.js
+
+    </p>
+
+</footer>
+</body>
+
+</html>

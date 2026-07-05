@@ -1,0 +1,757 @@
+/* ===========================================
+   GLOBAL
+=========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#f4f7fc;
+
+    font-family:'Inter',sans-serif;
+
+    font-size:18px;
+
+    color:#212529;
+
+    line-height:1.6;
+
+}
+
+.container-fluid{
+
+    max-width:1800px;
+
+    margin:auto;
+
+    padding:30px 35px;
+
+}
+
+/* ===========================================
+   NAVBAR
+=========================================== */
+
+.navbar{
+
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+
+    padding:18px 30px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:999;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+
+}
+
+.navbar-brand{
+
+    color:#fff !important;
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+/* ===========================================
+   CARDS
+=========================================== */
+
+.card{
+
+    border:none;
+
+    border-radius:22px;
+
+    background:#fff;
+
+    box-shadow:0 12px 28px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+    overflow:hidden;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+}
+
+.card-header{
+
+    background:#ffffff;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    padding:18px 25px;
+
+    border-bottom:1px solid #ececec;
+
+}
+
+.card-body{
+
+    padding:30px;
+
+}
+
+/* ===========================================
+   KPI CARDS
+=========================================== */
+
+.kpi-card{
+
+    min-height:240px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#fff;
+
+    text-align:center;
+
+    border-radius:22px;
+
+}
+
+.kpi-icon{
+
+    font-size:72px;
+
+    margin-bottom:18px;
+
+}
+
+.kpi-number{
+
+    font-size:52px;
+
+    font-weight:800;
+
+    margin-bottom:12px;
+
+    color:#fff;
+
+}
+
+.kpi-title{
+
+    font-size:22px;
+
+    font-weight:600;
+
+    color:#fff;
+
+}
+
+.bg-blue{
+
+    background:linear-gradient(135deg,#2563eb,#60a5fa);
+
+}
+
+.bg-green{
+
+    background:linear-gradient(135deg,#16a34a,#4ade80);
+
+}
+
+.bg-orange{
+
+    background:linear-gradient(135deg,#f59e0b,#facc15);
+
+}
+
+.bg-red{
+
+    background:linear-gradient(135deg,#ef4444,#fb7185);
+
+}
+
+.kpi-card h2,
+.kpi-card h4,
+.kpi-card p,
+.kpi-card i{
+
+    color:#fff;
+
+}
+
+/* ===========================================
+   TYPOGRAPHY
+=========================================== */
+
+h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+}
+
+h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+h3{
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+h4{
+
+    font-size:26px;
+
+    font-weight:700;
+
+}
+
+h5{
+
+    font-size:22px;
+
+    font-weight:600;
+
+}
+
+h6{
+
+    font-size:20px;
+
+    font-weight:600;
+
+}
+
+p{
+
+    font-size:18px;
+
+}
+
+label{
+
+    font-size:19px;
+
+    font-weight:600;
+
+    margin-bottom:8px;
+
+}
+
+/* ===========================================
+   FORM
+=========================================== */
+
+.form-control,
+.form-select{
+
+    border-radius:14px;
+
+    border:2px solid #dee2e6;
+
+    padding:15px 18px;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 12px rgba(37,99,235,.25);
+
+}
+
+.form-control::placeholder{
+
+    color:#9ca3af;
+
+}
+
+/* ===========================================
+   BUTTONS
+=========================================== */
+
+.btn{
+
+    border-radius:14px;
+
+    padding:14px;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    transition:.3s;
+
+}
+
+.btn-primary{
+
+    border:none;
+
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+
+}
+
+/* ===========================================
+   ALERT
+=========================================== */
+
+.alert{
+
+    border:none;
+
+    border-radius:20px;
+
+    padding:30px;
+
+}
+
+.alert h2{
+
+    font-size:52px;
+
+    font-weight:800;
+
+}
+
+.alert h4{
+
+    font-size:28px;
+
+}
+
+/* ===========================================
+   CHARTS
+=========================================== */
+
+#salesChart,
+#promoChart,
+#storeChart,
+#productChart,
+#distributionChart,
+#scatterChart{
+
+    width:100% !important;
+
+    height:500px !important;
+
+}
+
+/* ===========================================
+   MODEL PERFORMANCE
+=========================================== */
+
+.performance-card{
+
+    border-radius:20px;
+
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+
+    color:#fff;
+
+}
+
+.performance-card h3{
+
+    color:#fff;
+
+    font-size:34px;
+
+}
+
+.performance-card h4{
+
+    color:#38bdf8;
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+.performance-card p{
+
+    color:#cbd5e1;
+
+    font-size:18px;
+
+}
+
+/* ===========================================
+   AI INSIGHTS
+=========================================== */
+
+.insight-card{
+
+    border:none;
+
+    border-radius:18px;
+
+    padding:22px;
+
+    text-align:center;
+
+    transition:.3s;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+}
+
+.insight-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.15);
+
+}
+
+.insight-card i{
+
+    font-size:48px;
+
+    margin-bottom:15px;
+
+}
+
+.insight-card h5{
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+.insight-card h3{
+
+    font-size:32px;
+
+    font-weight:800;
+
+}
+
+/* Different colors */
+
+.insight-blue{
+
+    background:#eff6ff;
+
+    color:#2563eb;
+
+}
+
+.insight-green{
+
+    background:#ecfdf5;
+
+    color:#059669;
+
+}
+
+.insight-orange{
+
+    background:#fff7ed;
+
+    color:#ea580c;
+
+}
+
+.insight-red{
+
+    background:#fef2f2;
+
+    color:#dc2626;
+
+}
+
+.insight-purple{
+
+    background:#f5f3ff;
+
+    color:#7c3aed;
+
+}
+
+.insight-dark{
+
+    background:#111827;
+
+    color:white;
+
+}
+
+/* ===========================================
+   PREDICTION RESULT
+=========================================== */
+
+.prediction-card{
+
+    background:linear-gradient(135deg,#10b981,#34d399);
+
+    color:white;
+
+    border:none;
+
+    border-radius:22px;
+
+    padding:35px;
+
+    text-align:center;
+
+}
+
+.prediction-card h2{
+
+    font-size:58px;
+
+    font-weight:800;
+
+}
+
+.prediction-card h4{
+
+    font-size:28px;
+
+    margin-bottom:15px;
+
+}
+
+/* ===========================================
+   FOOTER
+=========================================== */
+
+footer{
+
+    margin-top:60px;
+
+    padding:40px 20px;
+
+    text-align:center;
+
+    color:#64748b;
+
+    font-size:17px;
+
+}
+
+footer h5{
+
+    font-size:24px;
+
+    color:#1e293b;
+
+    margin-bottom:12px;
+
+}
+
+footer p{
+
+    margin:4px 0;
+
+}
+
+/* ===========================================
+   SCROLLBAR
+=========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#edf2f7;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#3b82f6;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#2563eb;
+
+}
+
+/* ===========================================
+   SMOOTH ANIMATION
+=========================================== */
+
+.card,
+.kpi-card,
+.insight-card,
+.performance-card{
+
+    animation:fadeIn .6s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+
+@media (max-width:992px){
+
+    .kpi-card{
+
+        min-height:180px;
+
+    }
+
+    .kpi-number{
+
+        font-size:42px;
+
+    }
+
+    .kpi-icon{
+
+        font-size:56px;
+
+    }
+
+    .card-header{
+
+        font-size:22px;
+
+    }
+
+    #salesChart,
+    #promoChart,
+    #storeChart,
+    #productChart,
+    #distributionChart,
+    #scatterChart{
+
+        height:360px !important;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    body{
+
+        font-size:16px;
+
+    }
+
+    .navbar-brand{
+
+        font-size:22px;
+
+    }
+
+    .container-fluid{
+
+        padding:20px;
+
+    }
+
+    .kpi-number{
+
+        font-size:34px;
+
+    }
+
+    .kpi-title{
+
+        font-size:18px;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+    }
+
+}
+
+/* ===========================================
+   FINAL POLISH
+=========================================== */
+
+.shadow{
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08) !important;
+
+}
+
+.rounded{
+
+    border-radius:18px !important;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
